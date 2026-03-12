@@ -4,6 +4,6 @@ import os
 
 load_dotenv()
 
-class Setting(BaseModel):
+class Settings(BaseModel):
   authJWT_secret_key: str= os.getenv("JWT_SECRET_KEY")
   authjwt_access_token_expires: int = 3600
