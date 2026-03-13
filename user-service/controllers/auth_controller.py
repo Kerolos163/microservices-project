@@ -2,7 +2,7 @@ from schemas import Auth_Schema
 from sqlalchemy.orm import Session
 from services import auth_service
 from models import User
-from fastapi import HTTPException,status
+from fastapi import HTTPException, status
 
 def signup(auth: Auth_Schema.SignUp ,db: Session):
   existing_user = db.query(User).filter(User.email == auth.email).first()
@@ -23,3 +23,13 @@ def signup(auth: Auth_Schema.SignUp ,db: Session):
       "email": created_user.email
     }
   }
+
+def login(auth: Auth_Schema.Login, db: Session):
+  existing_user = db.query(User).filter(User.email == auth.email).first()
+  if not existing_user:
+    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail = {
+      "status": "fail",
+      "message": "User with this email does not exist"
+    })
+
+  return auth_service.login(auth.password, existing_user)
