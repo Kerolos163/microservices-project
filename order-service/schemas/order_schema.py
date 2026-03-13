@@ -22,7 +22,7 @@ class OrderBase(BaseModel):
   user_id: int
 
 
-class OrderCreate(OrderBase):
+class OrderCreate(BaseModel):
   items: List[OrderItemCreate]
 
 

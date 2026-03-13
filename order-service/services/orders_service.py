@@ -4,12 +4,12 @@ from schemas import order_schema
 import os
 from fastapi import HTTPException, status
 
-def create_order(payload: order_schema.OrderCreate, db: Session):
+def create_order(payload: order_schema.OrderCreate, db: Session, current_user: dict):
 
   total_amount = sum( item.quantity * item.unit_price for item in payload.items )
 
   order = Order(
-    user_id=payload.user_id,
+    user_id=current_user["user_id"],
     total_amount=total_amount,
     status="PENDING",
   )

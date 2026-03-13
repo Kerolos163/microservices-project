@@ -3,7 +3,8 @@ from fastapi.exceptions import RequestValidationError
 from schemas import Settings
 from fastapi_jwt_auth import AuthJWT
 from routers import auth_router, users_router
-from utils import validation_exception_handler 
+from utils import validation_exception_handler
+from config import Base, engine 
 
 app = FastAPI(title="Auth Service")
 app.add_exception_handler(RequestValidationError, validation_exception_handler)

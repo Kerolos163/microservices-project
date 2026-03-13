@@ -4,8 +4,8 @@ from schemas import order_schema
 from services import orders_service
 
 
-def create_order(payload: order_schema.OrderCreate, db: Session):
-  order = orders_service.create_order(payload, db)
+def create_order(payload: order_schema.OrderCreate, db: Session, current_user: dict):
+  order = orders_service.create_order(payload, db, current_user)
   return {
     "status": "success",
     "data": order,

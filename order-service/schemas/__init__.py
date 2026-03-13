@@ -7,3 +7,4 @@ from .order_schema import (
   OrderRead,
 )
 
+from .Settings_Schema import Settings
