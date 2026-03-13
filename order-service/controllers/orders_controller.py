@@ -1,0 +1,30 @@
+from sqlalchemy.orm import Session
+from fastapi import HTTPException, status
+from schemas import order_schema
+from services import orders_service
+
+
+def create_order(payload: order_schema.OrderCreate, db: Session):
+  order = orders_service.create_order(payload, db)
+  return {
+    "status": "success",
+    "data": order,
+  }
+
+
+def get_order(order_id: int, db: Session):
+  order = orders_service.get_order(order_id, db)
+  if not order:
+    raise HTTPException(
+      status_code=status.HTTP_404_NOT_FOUND,
+      detail={
+        "status": "fail",
+        "message": "Order not found",
+      },
+    )
+
+  return {
+    "status": "success",
+    "data": order,
+  }
+
