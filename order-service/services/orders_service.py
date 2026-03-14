@@ -14,7 +14,7 @@ def create_order(payload: order_schema.OrderCreate, db: Session, current_user: d
     status="PENDING",
   )
   db.add(order)
-  db.flush()  # get order.id before creating items
+  db.flush()  #! get order.id before creating items
 
   for item in payload.items:
     db_item = OrderItem(

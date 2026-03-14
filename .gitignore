@@ -1,5 +1,10 @@
 /user-service/venv
 /user-service/.env
+
 /order-service/venv
 /order-service/.env
+
+/gateway/venv
+/gateway/.env
+
 project Structure.txt
