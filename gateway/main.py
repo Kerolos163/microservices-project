@@ -1,7 +1,6 @@
 from fastapi import FastAPI, Request, APIRouter, status
 from fastapi.middleware.cors import CORSMiddleware
 from middleware import global_exception_handler
-from fastapi.responses import JSONResponse
 from fastapi_jwt_auth import AuthJWT
 from routers import proxy_router
 from schemas import Settings
