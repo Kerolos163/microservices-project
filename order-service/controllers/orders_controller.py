@@ -2,10 +2,12 @@ from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 from schemas import order_schema
 from services import orders_service
+from utils import publish_event
 
-
-def create_order(payload: order_schema.OrderCreate, db: Session, current_user: dict):
+async def create_order(payload: order_schema.OrderCreate, db: Session, current_user: dict):
   order = orders_service.create_order(payload, db, current_user)
+  await publish_event("order.created", order)
+  
   return {
     "status": "success",
     "data": order,
