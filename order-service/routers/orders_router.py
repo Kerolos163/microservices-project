@@ -14,13 +14,13 @@ orders_router = APIRouter(
 
 
 @orders_router.post("/", status_code=status.HTTP_201_CREATED, response_model=order_schema.OrderRead)
-def create_order(payload: order_schema.OrderCreate, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
-  result = orders_controller.create_order(payload, db, current_user)
+async def create_order(payload: order_schema.OrderCreate, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+  result = await orders_controller.create_order(payload, db, current_user)
   return result["data"]
 
 
 @orders_router.get("/{order_id}", status_code=status.HTTP_200_OK, response_model=order_schema.OrderRead)
-def get_order(order_id: int, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+async def get_order(order_id: int, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
   result = orders_controller.get_order(order_id, db)
   return result["data"]
 

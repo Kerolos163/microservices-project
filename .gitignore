@@ -7,4 +7,7 @@
 /gateway/venv
 /gateway/.env
 
+/notification-service/venv
+/notification-service/.env
+
 project Structure.txt

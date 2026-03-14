@@ -6,8 +6,14 @@ from utils import publish_event
 
 async def create_order(payload: order_schema.OrderCreate, db: Session, current_user: dict):
   order = orders_service.create_order(payload, db, current_user)
-  await publish_event("order.created", order)
-  
+  await publish_event(
+        "order.created", 
+        payload= {
+          "order_id": order.id,
+          "user_id":  current_user.get("user_id"),
+          "total":    order.total_amount,
+        }
+      )
   return {
     "status": "success",
     "data": order,
