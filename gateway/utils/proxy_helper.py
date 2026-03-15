@@ -30,6 +30,7 @@ async def forward_request(
         content=body,
         params=request.query_params,
         timeout=10.0,
+        follow_redirects=True,
       )
     return Response(
       content=response.content,

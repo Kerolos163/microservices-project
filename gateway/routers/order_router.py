@@ -21,7 +21,7 @@ async def create_order(
   _token: str = Depends(bearer_scheme),
 ):
   """Place a new order. Forwarded to **Order-Service**."""
-  return await forward_request(request, f"{SERVICES['orders']}/orders", current_user)
+  return await forward_request(request, f"{SERVICES['orders']}/orders/", current_user)
 
 @order_router.get(
   "/orders/{order_id}",
