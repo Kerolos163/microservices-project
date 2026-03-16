@@ -42,6 +42,7 @@ services:
     ports:
       - "8000:8000"
     environment:
+      JWT_SECRET_KEY: aa7d5ced9c6c1befebc3c1bb26fbf4872eca4fe1
       USER_SERVICE_URL: http://user-service:8001
       ORDER_SERVICE_URL: http://order-service:8002
     depends_on:
