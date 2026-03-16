@@ -43,9 +43,9 @@ async def forward_request(
       status_code=status.HTTP_504_GATEWAY_TIMEOUT,
       detail="Service timed out",
     )
-  except httpx.RequestError:
+  except httpx.RequestError as e:
     raise HTTPException(
       status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-      detail="Service unavailable",
+      detail=f"Service unavailable: {str(e)}",
     )
 
