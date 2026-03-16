@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
 from middleware import global_exception_handler
 from fastapi_jwt_auth import AuthJWT
+from fastapi_jwt_auth.exceptions import AuthJWTException
 from routers import user_router, order_router
 from schemas import Settings
 import os
@@ -37,7 +38,8 @@ app.add_middleware(
   allow_headers=["*"],
 )
 
-app.add_exception_handler(status.HTTP_500_INTERNAL_SERVER_ERROR, global_exception_handler)
+app.add_exception_handler(AuthJWTException, global_exception_handler)
+app.add_exception_handler(Exception, global_exception_handler)
 
 app.include_router(user_router)
 app.include_router(order_router)
