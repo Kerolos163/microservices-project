@@ -16,9 +16,10 @@ async def forward_request(
   body = await request.body()
 
   headers = dict(request.headers)
-  # inject user info so downstream services don't need to decode JWT
+  
   if current_user:
     headers["X-User-Id"] = str(current_user.get("user_id"))
+    headers["X-User-Name"] = str(current_user.get("userName"))
     headers["X-User-Email"] = str(current_user.get("email"))
 
   try:

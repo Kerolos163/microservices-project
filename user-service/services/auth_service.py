@@ -18,7 +18,7 @@ def login(password:str, db_user:User, auth: AuthJWT = AuthJWT()):
   if not mateched_password:
     raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail = {
       "status": "fail",
-      "message": "User with this email already exists"
+      "message": "Invalid email or password"
     })
   
   access_token = auth.create_access_token(subject = db_user.email,user_claims = {"user_id": db_user.id, "userName": db_user.userName, "email": db_user.email})
